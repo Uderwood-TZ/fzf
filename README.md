@@ -308,6 +308,8 @@ vim $(fzf)
 > ```sh
 > fzf --print0 | xargs -0 -o vim
 > ```
+> With GNU xargs, add `-r` (`--no-run-if-empty`) to avoid starting Vim when
+> you cancel or select nothing.
 
 > [!TIP]
 > fzf also has the ability to turn itself into a different process.
@@ -948,8 +950,9 @@ approach has several advantages:
   fzf --multi --bind 'enter:become(vim {+})'
   ```
 
-To be fair, running `fzf --print0 | xargs -0 -o vim` instead of `vim "$(fzf)"`
-resolves all of the issues mentioned. Nonetheless, `become(...)` still offers
+You can also avoid these issues with `fzf --print0 | xargs -0 -o vim` on
+systems where xargs skips empty input. With GNU xargs, use
+`fzf --print0 | xargs -0 -o -r vim`. Nonetheless, `become(...)` still offers
 additional benefits in different scenarios.
 
 * You can set up multiple bindings to handle the result in different ways
